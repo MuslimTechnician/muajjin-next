@@ -1,0 +1,16 @@
+# UniFFI binding configuration. Read by `uniffi-bindgen` when generated sources are built;
+# the exact invocation is in scripts/build-rust-android.sh.
+
+[bindings.kotlin]
+# Kotlin package for the generated bindings. Deliberately distinct from the Android
+# namespace: bindings are engine types, not app UI.
+package_name = "org.muslimtechnician.muajjin.core"
+# Must match the `lib.name` in ffi/Cargo.toml; the generated code calls
+# System.loadLibrary on this name.
+cdylib_name = "muajjin_ffi"
+# Bindings are shipped inside an Android app.
+android = true
+# minSdk is 24, so the generated code must not touch java.lang.ref.Cleaner or other
+# Java 9+ APIs (reachabilityFence). This keeps the bindings loadable on API 24.
+java_8_compatible = true
+kotlin_target_version = "2.3.21"

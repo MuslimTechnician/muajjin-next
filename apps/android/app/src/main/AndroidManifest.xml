@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        No permissions are declared. The foundation build performs no networking, no location
+        access and no storage access. A permission is added only when a real feature needs it,
+        and each one is justified in docs/decisions.
+    -->
+
+    <application
+        android:label="Muajjin"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Muajjin">
+
+        <!--
+            The literal label is temporary: the first i18n strings replace it with
+            @string/app_name, generated from i18n/en.json.
+        -->
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

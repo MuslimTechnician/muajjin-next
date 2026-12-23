@@ -1,0 +1,33 @@
+[workspace]
+resolver = "3"
+members = ["core", "ffi", "xtask"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+authors = ["MuslimTechnician"]
+license = "MIT"
+repository = "https://github.com/MuslimTechnician/muajjin-next"
+publish = false
+
+[workspace.dependencies]
+muajjin-core = { path = "core", version = "0.1.0" }
+serde_json = "=1.0.157"
+uniffi = "=0.33.0"
+
+# Reproducibility settings. Changing any of these changes every build hash and must be
+# treated as a deliberate decision: see docs/decisions/0004-reproducible-builds.md.
+[profile.release]
+codegen-units = 1
+debug = false
+incremental = false
+lto = "fat"
+opt-level = "s"
+# Debug info is dropped, but the symbol table stays: UniFFI reads its binding metadata from
+# symbols in the built library, and AGP strips the packaged libraries afterwards anyway.
+strip = "debuginfo"
+
+# Tests exercise the engine unoptimized but still deterministically.
+[profile.test]
+codegen-units = 1
