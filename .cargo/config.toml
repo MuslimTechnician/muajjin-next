@@ -1,0 +1,3 @@
+[alias]
+# `cargo xtask <task>` runs the repository task binary.
+xtask = "run --package xtask --"

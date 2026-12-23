@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Window theme only. Colours, typography and dark mode belong to the Compose theme once
+        the first real screen is designed; this file exists so the activity has a window
+        background and no action bar.
+    -->
+    <style name="Theme.Muajjin" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
+</resources>

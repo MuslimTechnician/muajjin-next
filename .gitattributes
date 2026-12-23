@@ -1,0 +1,26 @@
+# Normalize line endings in the repository; checked-out files use LF everywhere, except
+# Windows batch files, which cmd.exe expects with CRLF.
+* text=auto eol=lf
+*.bat     text eol=crlf
+
+# Rust and Gradle sources are text
+*.rs      text diff=rust
+*.toml    text
+*.kt      text diff=kotlin
+*.kts     text diff=kotlin
+*.json    text
+*.xml     text
+*.md      text
+
+# Binary artefacts
+*.jar     binary
+*.so      binary
+*.png     binary
+*.webp    binary
+*.keystore binary
+*.jks     binary
+
+# Lockfiles are reviewed, not collapsed: a dependency bump should be readable in review.
+Cargo.lock          text
+gradle.lockfile     text
+verification-metadata.xml text

@@ -1,0 +1,28 @@
+[package]
+name = "muajjin-ffi"
+description = "UniFFI binding surface for the Muajjin engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+name = "muajjin_ffi"
+crate-type = ["cdylib", "staticlib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+required-features = ["bindgen-cli"]
+
+[features]
+# Enables the `uniffi-bindgen` binary that turns the compiled library into Kotlin/Swift
+# sources. Kept optional so the shipped cdylib does not link the binding generator.
+bindgen-cli = ["uniffi/cli"]
+
+[dependencies]
+muajjin-core.workspace = true
+uniffi.workspace = true
